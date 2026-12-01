@@ -1,4 +1,5 @@
 import { api } from "../api/axios";
+import { ENDPOINTS } from "../api/endpoints";
 import type {
   RepasResponse,
   RepasCreate,
@@ -10,7 +11,7 @@ import type {
  * GET /repas/
  */
 export const listRepas = () => {
-  return api.get<RepasResponse[]>("/repas/");
+  return api.get<RepasResponse[]>(ENDPOINTS.REPAS.BASE);
 };
 
 /**
@@ -18,7 +19,7 @@ export const listRepas = () => {
  * POST /repas/
  */
 export const createRepas = (data: RepasCreate) => {
-  return api.post<RepasResponse>("/repas/", data);
+  return api.post<RepasResponse>(ENDPOINTS.REPAS.BASE, data);
 };
 
 /**
@@ -26,7 +27,7 @@ export const createRepas = (data: RepasCreate) => {
  * GET /repas/{repas_id}
  */
 export const getRepas = (repasId: string) => {
-  return api.get<RepasResponse>(`/repas/${repasId}`);
+  return api.get<RepasResponse>(ENDPOINTS.REPAS.BY_ID(repasId));
 };
 
 /**
@@ -34,7 +35,7 @@ export const getRepas = (repasId: string) => {
  * PATCH /repas/{repas_id}
  */
 export const updateRepas = (repasId: string, data: RepasUpdate) => {
-  return api.patch<RepasResponse>(`/repas/${repasId}`, data);
+  return api.patch<RepasResponse>(ENDPOINTS.REPAS.BY_ID(repasId), data);
 };
 
 /**
@@ -42,5 +43,5 @@ export const updateRepas = (repasId: string, data: RepasUpdate) => {
  * DELETE /repas/{repas_id}
  */
 export const deleteRepas = (repasId: string) => {
-  return api.delete(`/repas/${repasId}`);
+  return api.delete(ENDPOINTS.REPAS.BY_ID(repasId));
 };

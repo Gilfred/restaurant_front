@@ -1,4 +1,5 @@
 import { api } from "../api/axios";
+import { ENDPOINTS } from "../api/endpoints";
 import type {
   ApproBoissonResponse,
   ApproBoissonCreate,
@@ -10,7 +11,7 @@ import type {
  * GET /appro-boisson/
  */
 export const listApproBoissons = () => {
-  return api.get<ApproBoissonResponse[]>("/appro-boisson/");
+  return api.get<ApproBoissonResponse[]>(ENDPOINTS.APPRO_BOISSON.BASE);
 };
 
 /**
@@ -18,7 +19,7 @@ export const listApproBoissons = () => {
  * POST /appro-boisson/
  */
 export const createApproBoisson = (data: ApproBoissonCreate) => {
-  return api.post<ApproBoissonResponse>("/appro-boisson/", data);
+  return api.post<ApproBoissonResponse>(ENDPOINTS.APPRO_BOISSON.BASE, data);
 };
 
 /**
@@ -26,7 +27,7 @@ export const createApproBoisson = (data: ApproBoissonCreate) => {
  * GET /appro-boisson/{appro_id}
  */
 export const getApproBoisson = (approId: string) => {
-  return api.get<ApproBoissonResponse>(`/appro-boisson/${approId}`);
+  return api.get<ApproBoissonResponse>(ENDPOINTS.APPRO_BOISSON.BY_ID(approId));
 };
 
 /**
@@ -34,7 +35,7 @@ export const getApproBoisson = (approId: string) => {
  * PATCH /appro-boisson/{appro_id}
  */
 export const updateApproBoisson = (approId: string, data: ApproBoissonUpdate) => {
-  return api.patch<ApproBoissonResponse>(`/appro-boisson/${approId}`, data);
+  return api.patch<ApproBoissonResponse>(ENDPOINTS.APPRO_BOISSON.BY_ID(approId), data);
 };
 
 /**
@@ -42,5 +43,5 @@ export const updateApproBoisson = (approId: string, data: ApproBoissonUpdate) =>
  * DELETE /appro-boisson/{appro_id}
  */
 export const deleteApproBoisson = (approId: string) => {
-  return api.delete<string | void>(`/appro-boisson/${approId}`);
+  return api.delete<string | void>(ENDPOINTS.APPRO_BOISSON.BY_ID(approId));
 };

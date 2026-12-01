@@ -1,4 +1,6 @@
 import axios from "axios";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { api, isPublicEndpoint, executeRefreshToken } from "../api/axios";
 import { login, logout, getCurrentUser } from "../services/auth.service";
 

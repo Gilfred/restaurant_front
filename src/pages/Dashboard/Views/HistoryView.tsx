@@ -21,9 +21,9 @@ export const HistoryView: React.FC = () => {
       setIsDenied(false);
       const res = await getActivationHistory();
       setHistory(res.data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      if (err.response?.status === 403) {
+      if ((err as { response?: { status?: number } })?.response?.status === 403) {
         setIsDenied(true);
       }
     } finally {

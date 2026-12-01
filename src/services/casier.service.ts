@@ -1,4 +1,5 @@
 import { api } from "../api/axios";
+import { ENDPOINTS } from "../api/endpoints";
 import type { CasierResponse } from "../types/casier";
 
 /**
@@ -6,5 +7,5 @@ import type { CasierResponse } from "../types/casier";
  * GET /casiers/
  */
 export const listCasiers = () => {
-  return api.get<CasierResponse[]>("/casiers/");
+  return api.get<CasierResponse[]>(ENDPOINTS.CASIERS.BASE);
 };

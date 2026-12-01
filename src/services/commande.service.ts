@@ -1,4 +1,5 @@
 import { api } from "../api/axios";
+import { ENDPOINTS } from "../api/endpoints";
 import type {
   CommandeCreate,
   CommandeUpdate,
@@ -11,7 +12,7 @@ import type {
  * GET /commandes/
  */
 export const listCommandes = () => {
-  return api.get<CommandeResponse[]>("/commandes/");
+  return api.get<CommandeResponse[]>(ENDPOINTS.COMMANDES.BASE);
 };
 
 /**
@@ -19,7 +20,7 @@ export const listCommandes = () => {
  * POST /commandes/
  */
 export const createCommande = (data: CommandeCreate) => {
-  return api.post<CommandeResponse>("/commandes/", data);
+  return api.post<CommandeResponse>(ENDPOINTS.COMMANDES.BASE, data);
 };
 
 /**
@@ -27,7 +28,7 @@ export const createCommande = (data: CommandeCreate) => {
  * GET /commandes/serveuses
  */
 export const listWaiters = () => {
-  return api.get<WaiterResponse[]>("/commandes/serveuses");
+  return api.get<WaiterResponse[]>(ENDPOINTS.COMMANDES.WAITERS);
 };
 
 /**
@@ -35,7 +36,7 @@ export const listWaiters = () => {
  * GET /commandes/me
  */
 export const listMyCommandes = () => {
-  return api.get<CommandeResponse[]>("/commandes/me");
+  return api.get<CommandeResponse[]>(ENDPOINTS.COMMANDES.ME);
 };
 
 /**
@@ -43,7 +44,7 @@ export const listMyCommandes = () => {
  * GET /commandes/{commande_id}
  */
 export const getCommande = (commandeId: string) => {
-  return api.get<CommandeResponse>(`/commandes/${commandeId}`);
+  return api.get<CommandeResponse>(ENDPOINTS.COMMANDES.BY_ID(commandeId));
 };
 
 /**
@@ -51,7 +52,7 @@ export const getCommande = (commandeId: string) => {
  * PATCH /commandes/{commande_id}
  */
 export const updateCommande = (commandeId: string, data: CommandeUpdate) => {
-  return api.patch<CommandeResponse>(`/commandes/${commandeId}`, data);
+  return api.patch<CommandeResponse>(ENDPOINTS.COMMANDES.BY_ID(commandeId), data);
 };
 
 /**
@@ -59,5 +60,5 @@ export const updateCommande = (commandeId: string, data: CommandeUpdate) => {
  * DELETE /commandes/{commande_id}
  */
 export const deleteCommande = (commandeId: string) => {
-  return api.delete<string | void>(`/commandes/${commandeId}`);
+  return api.delete<string | void>(ENDPOINTS.COMMANDES.BY_ID(commandeId));
 };

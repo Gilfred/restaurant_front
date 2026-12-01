@@ -1,4 +1,5 @@
 import { api } from "../api/axios";
+import { ENDPOINTS } from "../api/endpoints";
 import type {
   LoginRequest,
   LoginResponse,
@@ -9,7 +10,7 @@ import type {
 } from "../types/auth";
 
 export const login = async (data: LoginRequest) => {
-  const response = await api.post<LoginResponse>("/auth/login", data);
+  const response = await api.post<LoginResponse>(ENDPOINTS.AUTH.LOGIN, data);
   if (response.data?.access_token) {
     localStorage.setItem("access_token", response.data.access_token);
   }
@@ -17,15 +18,15 @@ export const login = async (data: LoginRequest) => {
 };
 
 export const register = (data: RegisterRequest) => {
-  return api.post("/auth/signup", data);
+  return api.post(ENDPOINTS.AUTH.SIGNUP, data);
 };
 
 export const forgotPassword = (data: ForgotPasswordRequest) => {
-  return api.post("/auth/forgot-password", data);
+  return api.post(ENDPOINTS.AUTH.FORGOT_PASSWORD, data);
 };
 
 export const resetPassword = (data: ResetPasswordRequest) => {
-  return api.post("/auth/reset-password", data);
+  return api.post(ENDPOINTS.AUTH.RESET_PASSWORD, data);
 };
 
 /**
@@ -33,7 +34,7 @@ export const resetPassword = (data: ResetPasswordRequest) => {
  * Le refresh_token n'est jamais stocké dans le localStorage.
  */
 export const refreshToken = async () => {
-  const response = await api.post<RefreshTokenResponse>("/auth/refresh");
+  const response = await api.post<RefreshTokenResponse>(ENDPOINTS.AUTH.REFRESH);
   if (response.data?.access_token) {
     localStorage.setItem("access_token", response.data.access_token);
   }
@@ -42,12 +43,12 @@ export const refreshToken = async () => {
 
 export const logout = async () => {
   try {
-    return await api.post("/auth/logout");
+    return await api.post(ENDPOINTS.AUTH.LOGOUT);
   } finally {
     localStorage.removeItem("access_token");
   }
 };
 
 export const getCurrentUser = () => {
-  return api.get("/auth/me");
+  return api.get(ENDPOINTS.AUTH.ME);
 };

@@ -4,6 +4,7 @@ import { Mail, Lock, LogIn, UtensilsCrossed, Compass, Eye, EyeOff } from 'lucide
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { login } from "../../services/auth.service";
 import { API_URL } from "../../api/axios";
+import { ENDPOINTS } from "../../api/endpoints";
 import { useAuth } from "../../contexts/AuthContext";
 
 
@@ -44,7 +45,7 @@ export const Login: React.FC = () => {
 
   const handleGoogleLogin = () => {
     const baseUrl = API_URL.replace(/\/$/, "");
-    window.location.href = `${baseUrl}/auth/google/login`;
+    window.location.href = `${baseUrl}${ENDPOINTS.AUTH.GOOGLE_LOGIN}`;
   };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -68,9 +69,9 @@ export const ApproBoissonView: React.FC = () => {
       setAppros(approsRes.data || []);
       setBoissons(boissonsRes.data || []);
       setCasiers(casiersRes.data || []);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      if (err.response?.status === 403) {
+      if ((err as { response?: { status?: number } })?.response?.status === 403) {
         setIsDenied(true);
       }
     } finally {
@@ -121,13 +122,12 @@ export const ApproBoissonView: React.FC = () => {
       setNbreCasier(1);
       setIsCreateOpen(false);
       fetchData();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError(
-        err.response?.data?.detail?.[0]?.msg ||
-        err.response?.data?.detail ||
-        "Échec de la création de l'approvisionnement boisson."
-      );
+      const apiErr = err as { response?: { data?: { detail?: Array<{ msg: string }> | string } } };
+      const detail = apiErr.response?.data?.detail;
+      const msg = Array.isArray(detail) ? detail[0]?.msg : detail;
+      setError(msg || "Échec de la création de l'approvisionnement boisson.");
     } finally {
       setSubmitting(false);
     }
@@ -139,7 +139,7 @@ export const ApproBoissonView: React.FC = () => {
       const res = await getApproBoisson(id);
       setSelectedAppro(res.data);
       setIsInspectOpen(true);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
       setError("Impossible de charger les détails.");
     }

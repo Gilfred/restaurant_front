@@ -1,4 +1,5 @@
 import { api } from "../api/axios";
+import { ENDPOINTS } from "../api/endpoints";
 import type {
   MenuDisplayResponse,
   MenuFamille,
@@ -26,7 +27,7 @@ import type {
  * GET /menus/display
  */
 export const getPublicMenuDisplay = () => {
-  return api.get<MenuDisplayResponse>("/menus/display");
+  return api.get<MenuDisplayResponse>(ENDPOINTS.MENUS.DISPLAY);
 };
 
 /**
@@ -41,7 +42,7 @@ export const uploadMenuImage = (file: File, familleId: string, ordre?: number) =
     formData.append("ordre", ordre.toString());
   }
 
-  return api.post<MenuFamilleImageUploadResponse>("/menus/upload", formData, {
+  return api.post<MenuFamilleImageUploadResponse>(ENDPOINTS.MENUS.UPLOAD, formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },
@@ -53,7 +54,7 @@ export const uploadMenuImage = (file: File, familleId: string, ordre?: number) =
  * GET /menus/familles
  */
 export const listFamilles = () => {
-  return api.get<MenuFamille[]>("/menus/familles");
+  return api.get<MenuFamille[]>(ENDPOINTS.MENUS.FAMILLES);
 };
 
 /**
@@ -61,7 +62,7 @@ export const listFamilles = () => {
  * POST /menus/familles
  */
 export const createFamille = (data: MenuFamilleCreate) => {
-  return api.post<MenuFamille>("/menus/familles", data);
+  return api.post<MenuFamille>(ENDPOINTS.MENUS.FAMILLES, data);
 };
 
 /**
@@ -69,7 +70,7 @@ export const createFamille = (data: MenuFamilleCreate) => {
  * GET /menus/familles/{famille_id}
  */
 export const getFamille = (familleId: string) => {
-  return api.get<MenuFamille>(`/menus/familles/${familleId}`);
+  return api.get<MenuFamille>(ENDPOINTS.MENUS.FAMILLE_BY_ID(familleId));
 };
 
 /**
@@ -77,7 +78,7 @@ export const getFamille = (familleId: string) => {
  * PATCH /menus/familles/{famille_id}
  */
 export const updateFamille = (familleId: string, data: MenuFamilleUpdate) => {
-  return api.patch<MenuFamille>(`/menus/familles/${familleId}`, data);
+  return api.patch<MenuFamille>(ENDPOINTS.MENUS.FAMILLE_BY_ID(familleId), data);
 };
 
 /**
@@ -85,7 +86,7 @@ export const updateFamille = (familleId: string, data: MenuFamilleUpdate) => {
  * DELETE /menus/familles/{famille_id}
  */
 export const deleteFamille = (familleId: string) => {
-  return api.delete<void>(`/menus/familles/${familleId}`);
+  return api.delete<void>(ENDPOINTS.MENUS.FAMILLE_BY_ID(familleId));
 };
 
 /**
@@ -101,7 +102,7 @@ export const updateFamilleImage = (imageId: string, file?: File | null, ordre?: 
     formData.append("ordre", ordre.toString());
   }
 
-  return api.patch<MenuFamilleImage>(`/menus/famille-images/${imageId}`, formData, {
+  return api.patch<MenuFamilleImage>(ENDPOINTS.MENUS.FAMILLE_IMAGE_BY_ID(imageId), formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },
@@ -113,7 +114,7 @@ export const updateFamilleImage = (imageId: string, file?: File | null, ordre?: 
  * DELETE /menus/famille-images/{image_id}
  */
 export const deleteFamilleImage = (imageId: string) => {
-  return api.delete<void>(`/menus/famille-images/${imageId}`);
+  return api.delete<void>(ENDPOINTS.MENUS.FAMILLE_IMAGE_BY_ID(imageId));
 };
 
 /**
@@ -121,7 +122,7 @@ export const deleteFamilleImage = (imageId: string) => {
  * GET /menus/categories
  */
 export const listAvailableCategories = () => {
-  return api.get<string[]>("/menus/categories");
+  return api.get<string[]>(ENDPOINTS.MENUS.CATEGORIES);
 };
 
 /**
@@ -129,7 +130,7 @@ export const listAvailableCategories = () => {
  * GET /menus/categories/noms
  */
 export const listCategoryNoms = () => {
-  return api.get<string[]>("/menus/categories/noms");
+  return api.get<string[]>(ENDPOINTS.MENUS.CATEGORIES_NOMS);
 };
 
 /**
@@ -137,7 +138,7 @@ export const listCategoryNoms = () => {
  * POST /menus/categories
  */
 export const createMenuCategorie = (data: MenuCategorieCreate) => {
-  return api.post<MenuCategorie>("/menus/categories", data);
+  return api.post<MenuCategorie>(ENDPOINTS.MENUS.CATEGORIES, data);
 };
 
 /**
@@ -145,7 +146,7 @@ export const createMenuCategorie = (data: MenuCategorieCreate) => {
  * PATCH /menus/categories/{categorie_id}
  */
 export const updateMenuCategorie = (categorieId: string, data: MenuCategorieUpdate) => {
-  return api.patch<MenuCategorie>(`/menus/categories/${categorieId}`, data);
+  return api.patch<MenuCategorie>(ENDPOINTS.MENUS.CATEGORY_BY_ID(categorieId), data);
 };
 
 /**
@@ -153,7 +154,7 @@ export const updateMenuCategorie = (categorieId: string, data: MenuCategorieUpda
  * DELETE /menus/categories/{categorie_id}
  */
 export const deleteMenuCategorie = (categorieId: string) => {
-  return api.delete<void>(`/menus/categories/${categorieId}`);
+  return api.delete<void>(ENDPOINTS.MENUS.CATEGORY_BY_ID(categorieId));
 };
 
 /**
@@ -161,7 +162,7 @@ export const deleteMenuCategorie = (categorieId: string) => {
  * POST /menus/repas
  */
 export const createMenuRepas = (data: MenuRepasCreate) => {
-  return api.post<MenuRepas>("/menus/repas", data);
+  return api.post<MenuRepas>(ENDPOINTS.MENUS.REPAS, data);
 };
 
 /**
@@ -169,7 +170,7 @@ export const createMenuRepas = (data: MenuRepasCreate) => {
  * PATCH /menus/repas/{menu_repas_id}
  */
 export const updateMenuRepas = (menuRepasId: string, data: MenuRepasUpdate) => {
-  return api.patch<MenuRepas>(`/menus/repas/${menuRepasId}`, data);
+  return api.patch<MenuRepas>(ENDPOINTS.MENUS.REPAS_BY_ID(menuRepasId), data);
 };
 
 /**
@@ -177,7 +178,7 @@ export const updateMenuRepas = (menuRepasId: string, data: MenuRepasUpdate) => {
  * DELETE /menus/repas/{menu_repas_id}
  */
 export const deleteMenuRepas = (menuRepasId: string) => {
-  return api.delete<void>(`/menus/repas/${menuRepasId}`);
+  return api.delete<void>(ENDPOINTS.MENUS.REPAS_BY_ID(menuRepasId));
 };
 
 /**
@@ -185,7 +186,7 @@ export const deleteMenuRepas = (menuRepasId: string) => {
  * GET /menus/boissons/familles
  */
 export const listMenuBoissonFamilles = () => {
-  return api.get<MenuBoissonFamille[]>("/menus/boissons/familles");
+  return api.get<MenuBoissonFamille[]>(ENDPOINTS.MENUS.BOISSONS_FAMILLES);
 };
 
 /**
@@ -193,7 +194,7 @@ export const listMenuBoissonFamilles = () => {
  * POST /menus/boissons/familles
  */
 export const createMenuBoissonFamille = (data: MenuBoissonFamilleCreate) => {
-  return api.post<MenuBoissonFamille>("/menus/boissons/familles", data);
+  return api.post<MenuBoissonFamille>(ENDPOINTS.MENUS.BOISSONS_FAMILLES, data);
 };
 
 /**
@@ -201,7 +202,7 @@ export const createMenuBoissonFamille = (data: MenuBoissonFamilleCreate) => {
  * GET /menus/boissons/familles/{famille_id}
  */
 export const getMenuBoissonFamille = (familleId: string) => {
-  return api.get<MenuBoissonFamille>(`/menus/boissons/familles/${familleId}`);
+  return api.get<MenuBoissonFamille>(ENDPOINTS.MENUS.BOISSON_FAMILLE_BY_ID(familleId));
 };
 
 /**
@@ -209,7 +210,7 @@ export const getMenuBoissonFamille = (familleId: string) => {
  * PATCH /menus/boissons/familles/{famille_id}
  */
 export const updateMenuBoissonFamille = (familleId: string, data: MenuBoissonFamilleUpdate) => {
-  return api.patch<MenuBoissonFamille>(`/menus/boissons/familles/${familleId}`, data);
+  return api.patch<MenuBoissonFamille>(ENDPOINTS.MENUS.BOISSON_FAMILLE_BY_ID(familleId), data);
 };
 
 /**
@@ -217,7 +218,7 @@ export const updateMenuBoissonFamille = (familleId: string, data: MenuBoissonFam
  * DELETE /menus/boissons/familles/{famille_id}
  */
 export const deleteMenuBoissonFamille = (familleId: string) => {
-  return api.delete<void>(`/menus/boissons/familles/${familleId}`);
+  return api.delete<void>(ENDPOINTS.MENUS.BOISSON_FAMILLE_BY_ID(familleId));
 };
 
 /**
@@ -228,7 +229,7 @@ export const uploadMenuBoissonFamilleImage = (familleId: string, file: File) => 
   const formData = new FormData();
   formData.append("file", file);
 
-  return api.post<MenuBoissonImage>(`/menus/boissons/familles/${familleId}/images`, formData, {
+  return api.post<MenuBoissonImage>(ENDPOINTS.MENUS.BOISSON_FAMILLE_IMAGES(familleId), formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },
@@ -240,7 +241,7 @@ export const uploadMenuBoissonFamilleImage = (familleId: string, file: File) => 
  * GET /menus/boissons/familles/{famille_id}/images
  */
 export const listMenuBoissonFamilleImages = (familleId: string) => {
-  return api.get<MenuBoissonImage[]>(`/menus/boissons/familles/${familleId}/images`);
+  return api.get<MenuBoissonImage[]>(ENDPOINTS.MENUS.BOISSON_FAMILLE_IMAGES(familleId));
 };
 
 /**
@@ -248,7 +249,7 @@ export const listMenuBoissonFamilleImages = (familleId: string) => {
  * DELETE /menus/boissons/images/{image_id}
  */
 export const deleteMenuBoissonImage = (imageId: string) => {
-  return api.delete<void>(`/menus/boissons/images/${imageId}`);
+  return api.delete<void>(ENDPOINTS.MENUS.BOISSON_IMAGE_BY_ID(imageId));
 };
 
 /**
@@ -256,7 +257,7 @@ export const deleteMenuBoissonImage = (imageId: string) => {
  * POST /menus/boissons
  */
 export const createMenuBoisson = (data: MenuBoissonCreate) => {
-  return api.post<MenuBoisson>("/menus/boissons", data);
+  return api.post<MenuBoisson>(ENDPOINTS.MENUS.BOISSONS, data);
 };
 
 /**
@@ -264,7 +265,7 @@ export const createMenuBoisson = (data: MenuBoissonCreate) => {
  * PATCH /menus/boissons/{menu_boisson_id}
  */
 export const updateMenuBoisson = (menuBoissonId: string, data: MenuBoissonUpdate) => {
-  return api.patch<MenuBoisson>(`/menus/boissons/${menuBoissonId}`, data);
+  return api.patch<MenuBoisson>(ENDPOINTS.MENUS.BOISSON_BY_ID(menuBoissonId), data);
 };
 
 /**
@@ -272,5 +273,5 @@ export const updateMenuBoisson = (menuBoissonId: string, data: MenuBoissonUpdate
  * DELETE /menus/boissons/{menu_boisson_id}
  */
 export const deleteMenuBoisson = (menuBoissonId: string) => {
-  return api.delete<void>(`/menus/boissons/${menuBoissonId}`);
+  return api.delete<void>(ENDPOINTS.MENUS.BOISSON_BY_ID(menuBoissonId));
 };

@@ -102,6 +102,7 @@ export const SalesOverview: React.FC<SalesOverviewProps> = ({
                   boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)',
                   color: '#1E293B',
                 }}
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 formatter={(value: any, name: any) => {
                   if (name === 'revenue') {
                     return [`${Number(value).toLocaleString('fr-FR')} ${currencySymbol}`, "Chiffre d'affaires"];

@@ -35,7 +35,7 @@ export const JoinView: React.FC = () => {
       const res = await listRestaurants();
       // Show only active restaurants available for staff to join
       setRestaurants(res.data.filter(r => r.isActive));
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
       setError("Impossible de charger les établissements d'affiliation.");
     } finally {
@@ -55,9 +55,9 @@ export const JoinView: React.FC = () => {
     try {
       await joinRestaurant(id);
       setSuccess(`Votre demande d'affiliation pour le restaurant "${name}" a été enregistrée avec succès (PENDING) !`);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError(err.response?.data?.detail || "Échec de l'enregistrement de l'affiliation.");
+      setError((err as { response?: { data?: { detail?: string } } })?.response?.data?.detail || "Échec de l'enregistrement de l'affiliation.");
     } finally {
       setJoiningId(null);
     }

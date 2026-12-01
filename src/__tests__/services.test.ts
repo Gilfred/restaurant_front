@@ -1,4 +1,5 @@
 import { api } from "../api/axios";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   listCommandes,
   createCommande,

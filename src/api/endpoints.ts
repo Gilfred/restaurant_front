@@ -1,0 +1,92 @@
+export const ENDPOINTS = {
+  AUTH: {
+    LOGIN: "/auth/login",
+    SIGNUP: "/auth/signup",
+    FORGOT_PASSWORD: "/auth/forgot-password",
+    RESET_PASSWORD: "/auth/reset-password",
+    REFRESH: "/auth/refresh",
+    LOGOUT: "/auth/logout",
+    ME: "/auth/me",
+    GOOGLE_LOGIN: "/auth/google/login",
+  },
+  DASHBOARD: {
+    OVERVIEW: "/dashboard/overview",
+    ORDERS_DISTRIBUTION: "/dashboard/orders/distribution",
+    TOP_SELLING_PRODUCTS: "/dashboard/products/top-selling",
+    WEEKLY_SALES: "/dashboard/sales/weekly",
+    SALES: "/dashboard/sales",
+  },
+  MENUS: {
+    DISPLAY: "/menus/display",
+    UPLOAD: "/menus/upload",
+    FAMILLES: "/menus/familles",
+    FAMILLE_BY_ID: (familleId: string) => `/menus/familles/${familleId}`,
+    FAMILLE_IMAGE_BY_ID: (imageId: string) => `/menus/famille-images/${imageId}`,
+    CATEGORIES: "/menus/categories",
+    CATEGORIES_NOMS: "/menus/categories/noms",
+    CATEGORY_BY_ID: (categorieId: string) => `/menus/categories/${categorieId}`,
+    REPAS: "/menus/repas",
+    REPAS_BY_ID: (menuRepasId: string) => `/menus/repas/${menuRepasId}`,
+    BOISSONS_FAMILLES: "/menus/boissons/familles",
+    BOISSON_FAMILLE_BY_ID: (familleId: string) => `/menus/boissons/familles/${familleId}`,
+    BOISSON_FAMILLE_IMAGES: (familleId: string) => `/menus/boissons/familles/${familleId}/images`,
+    BOISSON_IMAGE_BY_ID: (imageId: string) => `/menus/boissons/images/${imageId}`,
+    BOISSONS: "/menus/boissons",
+    BOISSON_BY_ID: (menuBoissonId: string) => `/menus/boissons/${menuBoissonId}`,
+  },
+  COMMANDES: {
+    BASE: "/commandes/",
+    WAITERS: "/commandes/serveuses",
+    ME: "/commandes/me",
+    BY_ID: (commandeId: string) => `/commandes/${commandeId}`,
+  },
+  BOISSONS: {
+    BASE: "/boissons/",
+    BY_ID: (boissonId: string) => `/boissons/${boissonId}`,
+  },
+  APPRO_BOISSON: {
+    BASE: "/appro-boisson/",
+    BY_ID: (approId: string) => `/appro-boisson/${approId}`,
+  },
+  CASIERS: {
+    BASE: "/casiers/",
+  },
+  REPAS: {
+    BASE: "/repas/",
+    BY_ID: (repasId: string) => `/repas/${repasId}`,
+  },
+  RESTAURANTS: {
+    BASE: "/restaurants",
+    INACTIVE: "/restaurants/inactive",
+    ACTIVATE: (restaurantId: string) => `/restaurants/${restaurantId}/activate`,
+    ACTIVATION_HISTORY: "/restaurants/activation-history",
+    STAFF: "/restaurants/staff",
+    STAFF_ROLES: (employeeId: string) => `/restaurants/staff/${employeeId}/roles`,
+  },
+  RESTAURANT_USERS: {
+    JOIN: (restaurantId: string) => `/restaurant-users/${restaurantId}/join`,
+    APPROVE_JOIN: (userId: string) => `/restaurant-users/join-requests/${userId}/approve`,
+    REJECT_JOIN: (userId: string) => `/restaurant-users/join-requests/${userId}/reject`,
+    ME_RESTAURANT: "/restaurant-users/me/restaurant",
+    LEAVE_RESTAURANT: "/restaurant-users/me/restaurant/leave",
+    EMPLOYEES: "/restaurant-users/employees",
+    EMPLOYEE_ROLE: (userId: string) => `/restaurant-users/employees/${userId}/role`,
+  },
+  ROLES: {
+    BASE: "/roles/",
+  },
+  PERMISSIONS: {
+    BASE: "/permissions/",
+  },
+  CONDIMENTS: {
+    BASE: "/condiments/",
+    BY_ID: (condimentId: string) => `/condiments/${condimentId}`,
+  },
+  APPRO_CUISINE: {
+    BASE: "/appro-cuisine/",
+    BY_ID: (approId: string) => `/appro-cuisine/${approId}`,
+  },
+  UNITES: {
+    BASE: "/unites/",
+  },
+} as const;

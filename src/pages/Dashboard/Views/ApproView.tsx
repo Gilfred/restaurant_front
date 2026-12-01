@@ -58,9 +58,9 @@ export const ApproView: React.FC = () => {
       setAppros(approsRes.data);
       setCondiments(condRes.data);
       setUnites(unitesRes.data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      if (err.response?.status === 403) {
+      if ((err as { response?: { status?: number } })?.response?.status === 403) {
         setIsDenied(true);
       }
     } finally {
@@ -87,9 +87,9 @@ export const ApproView: React.FC = () => {
       setQte(0);
       setIsCreateOpen(false);
       fetchData();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError(err.response?.data?.detail?.[0]?.msg || err.response?.data?.detail || "Échec de la création de l'approvisionnement.");
+      setError((err as { response?: { data?: { detail?: Array<{ msg: string }> | string } } })?.response?.data?.detail?.[0 as unknown as keyof unknown] as string || (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail || "Échec de la création de l'approvisionnement.");
     } finally {
       setSubmitting(false);
     }
@@ -100,7 +100,7 @@ export const ApproView: React.FC = () => {
     try {
       const res = await getAppro(id);
       setSelectedAppro(res.data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
     } finally {
       setInspecting(false);

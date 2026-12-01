@@ -81,9 +81,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       const response = await getCurrentUser();
       setUser(response.data);
       return response.data;
-    } catch (error: any) {
+    } catch (error: unknown) {
       // Si la requête échoue définitivement après tentative de refresh
-      if (error?.response?.status === 401) {
+      if ((error as { response?: { status?: number } })?.response?.status === 401) {
         if (typeof localStorage !== "undefined") {
           localStorage.removeItem("access_token");
         }
@@ -124,6 +124,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
 

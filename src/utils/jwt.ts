@@ -24,7 +24,7 @@ export const decodeJwt = (token: string): JwtPayload | null => {
         .join("")
     );
     return JSON.parse(jsonPayload);
-  } catch (error) {
+  } catch {
     return null;
   }
 };

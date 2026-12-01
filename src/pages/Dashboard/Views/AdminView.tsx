@@ -37,9 +37,9 @@ export const AdminView: React.FC = () => {
       ]);
       setInactiveRestaurants(inactiveRes.data);
       setActivationHistory(historyRes.data);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      if (err.response?.status === 403) {
+      if ((err as { response?: { status?: number } })?.response?.status === 403) {
         setIsDenied(true);
       }
     } finally {
@@ -59,7 +59,7 @@ export const AdminView: React.FC = () => {
       await activateRestaurant(id);
       setSuccess("Établissement activé avec succès !");
       fetchData();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
     } finally {
       setActivatingId(null);

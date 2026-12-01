@@ -1,4 +1,5 @@
 import { api } from "../api/axios";
+import { ENDPOINTS } from "../api/endpoints";
 import type {
   DashboardOverviewResponse,
   DashboardSalesResponse,
@@ -15,7 +16,7 @@ import type {
  * Restricted to ADMIN, SUPERADMIN, RESTAURANT_OWNER.
  */
 export const getDashboardOverview = (period: OverviewPeriod = "7d") => {
-  return api.get<DashboardOverviewResponse>("/dashboard/overview", {
+  return api.get<DashboardOverviewResponse>(ENDPOINTS.DASHBOARD.OVERVIEW, {
     params: { period },
   });
 };
@@ -30,7 +31,7 @@ export const getOrdersDistribution = (
   type: DistributionType = "category"
 ) => {
   const queryPeriod = period === "weekly" ? "7d" : period;
-  return api.get<OrdersDistributionResponse>("/dashboard/orders/distribution", {
+  return api.get<OrdersDistributionResponse>(ENDPOINTS.DASHBOARD.ORDERS_DISTRIBUTION, {
     params: { period: queryPeriod, type },
   });
 };
@@ -45,7 +46,7 @@ export const getTopSellingProducts = (
   limit: number = 10
 ) => {
   const queryPeriod = period === "weekly" ? "7d" : period;
-  return api.get<TopProductsResponse>("/dashboard/products/top-selling", {
+  return api.get<TopProductsResponse>(ENDPOINTS.DASHBOARD.TOP_SELLING_PRODUCTS, {
     params: { period: queryPeriod, limit },
   });
 };
@@ -56,7 +57,7 @@ export const getTopSellingProducts = (
  * Restricted to ADMIN, SUPERADMIN, RESTAURANT_OWNER.
  */
 export const getWeeklySales = () => {
-  return api.get<WeeklySalesResponse>("/dashboard/sales/weekly");
+  return api.get<WeeklySalesResponse>(ENDPOINTS.DASHBOARD.WEEKLY_SALES);
 };
 
 /**
@@ -66,9 +67,9 @@ export const getWeeklySales = () => {
  */
 export const getDashboardSales = (period: OverviewPeriod | 'weekly' = "7d") => {
   if (period === 'weekly') {
-    return api.get<WeeklySalesResponse>("/dashboard/sales/weekly");
+    return api.get<WeeklySalesResponse>(ENDPOINTS.DASHBOARD.WEEKLY_SALES);
   }
-  return api.get<DashboardSalesResponse>("/dashboard/sales", {
+  return api.get<DashboardSalesResponse>(ENDPOINTS.DASHBOARD.SALES, {
     params: { period },
   });
 };

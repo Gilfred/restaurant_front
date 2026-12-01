@@ -1,5 +1,6 @@
 import axios from "axios";
 import type { AxiosRequestConfig } from "axios";
+import { ENDPOINTS } from "./endpoints";
 
 export const API_URL = import.meta.env?.VITE_API_URL || "http://127.0.0.1:8000";
 
@@ -28,12 +29,12 @@ export function isPublicEndpoint(url: string, method: string = "GET"): boolean {
   }
   path = path.split("?")[0];
 
-  const exactPublicPaths = [
-    "/auth/login",
-    "/auth/signup",
-    "/auth/forgot-password",
-    "/auth/reset-password",
-    "/menus/display",
+  const exactPublicPaths: string[] = [
+    ENDPOINTS.AUTH.LOGIN,
+    ENDPOINTS.AUTH.SIGNUP,
+    ENDPOINTS.AUTH.FORGOT_PASSWORD,
+    ENDPOINTS.AUTH.RESET_PASSWORD,
+    ENDPOINTS.MENUS.DISPLAY,
   ];
 
   if (exactPublicPaths.includes(path)) {
@@ -41,7 +42,7 @@ export function isPublicEndpoint(url: string, method: string = "GET"): boolean {
   }
 
   // Exact /restaurants or /restaurants/ on GET is public for the explore page
-  if ((path === "/restaurants" || path === "/restaurants/") && method.toUpperCase() === "GET") {
+  if ((path === ENDPOINTS.RESTAURANTS.BASE || path === `${ENDPOINTS.RESTAURANTS.BASE}/`) && method.toUpperCase() === "GET") {
     return true;
   }
 
@@ -94,7 +95,7 @@ export async function executeRefreshToken(): Promise<string | null> {
     try {
       // Appel direct sans passer par les intercepteurs susceptibles de provoquer des boucles
       const response = await axios.post<{ access_token: string; token_type?: string; refresh_token?: string }>(
-        `${API_URL.replace(/\/$/, "")}/auth/refresh`,
+        `${API_URL.replace(/\/$/, "")}${ENDPOINTS.AUTH.REFRESH}`,
         {},
         {
           withCredentials: true,
@@ -116,7 +117,7 @@ export async function executeRefreshToken(): Promise<string | null> {
         localStorage.removeItem("access_token");
       }
       return null;
-    } catch (error) {
+    } catch {
       if (typeof localStorage !== "undefined") {
         localStorage.removeItem("access_token");
       }
@@ -177,7 +178,7 @@ api.interceptors.response.use(
       }
 
       // 2. Ne jamais tenter de refresh si la requête elle-même était /auth/refresh
-      if (configUrl.includes("/auth/refresh")) {
+      if (configUrl.includes(ENDPOINTS.AUTH.REFRESH)) {
         notifyAuthExpired();
         return Promise.reject(error);
       }

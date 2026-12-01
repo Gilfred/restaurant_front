@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -62,9 +63,9 @@ export const BoissonsView: React.FC = () => {
       setIsDenied(false);
       const res = await listBoissons();
       setBoissons(res.data || []);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      if (err.response?.status === 403) {
+      if ((err as { response?: { status?: number } })?.response?.status === 403) {
         setIsDenied(true);
       }
     } finally {
